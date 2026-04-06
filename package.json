@@ -1,0 +1,14 @@
+{
+  "name": "slide-editor",
+  "version": "1.0.0",
+  "description": "Plataforma de edição de slides HTML",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cheerio": "^1.0.0"
+  }
+}

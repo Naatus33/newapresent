@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Editor de Slides</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/editor.css"/>
+</head>
+<body>
+
+<div id="app">
+    <!-- TOOLBAR (estilo macOS: vidro, cápsulas, animações) -->
+    <div id="toolbar" class="toolbar-macos" role="toolbar" aria-label="Ferramentas do editor">
+        <div class="toolbar-inner">
+            <button class="toolbar-btn toolbar-btn-solo drawer-toggle" id="toggle-sidebar" title="Lista de slides" type="button"><i class="fas fa-bars"></i></button>
+
+            <div class="toolbar-divider-mac" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate" role="group" aria-label="Ficheiro" style="--pill-i:0">
+                <button class="toolbar-btn" id="btn-save" type="button" title="Salvar (Ctrl+S)"><i class="fas fa-save"></i></button>
+                <button class="toolbar-btn" id="btn-undo" type="button" title="Desfazer (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+                <button class="toolbar-btn" id="btn-redo" type="button" title="Refazer (Ctrl+Y)"><i class="fas fa-redo"></i></button>
+            </div>
+
+            <div class="toolbar-divider-mac" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate" role="group" aria-label="Inserir" style="--pill-i:1">
+                <button class="toolbar-btn" id="btn-add-text" type="button" title="Caixa de texto"><i class="fas fa-font"></i></button>
+                <div class="toolbar-menu-wrap">
+                    <button class="toolbar-btn" id="btn-add-shape" title="Formas" type="button"><i class="fas fa-shapes"></i></button>
+                    <div class="toolbar-popup-menu" id="shape-menu" role="menu">
+                        <button type="button" data-shape="rect"><i class="fas fa-square"></i> Retângulo</button>
+                        <button type="button" data-shape="circle"><i class="fas fa-circle"></i> Círculo</button>
+                        <button type="button" data-shape="line"><i class="fas fa-minus"></i> Linha</button>
+                    </div>
+                </div>
+                <button class="toolbar-btn" id="btn-add-image" type="button" title="Imagem (ficheiro)"><i class="fas fa-image"></i></button>
+                <button class="toolbar-btn" id="btn-add-image-url" type="button" title="Imagem por URL"><i class="fas fa-link"></i></button>
+                <button class="toolbar-btn" id="btn-add-icon" type="button" title="Ícone"><i class="fas fa-icons"></i></button>
+            </div>
+
+            <div class="toolbar-divider-mac" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate toolbar-pill-personal" role="group" aria-label="Aparência do slide" style="--pill-i:2">
+                <span class="toolbar-chip-label">Slide</span>
+                <div class="toolbar-color toolbar-color-mac" title="Fundo do slide (1280×720)">
+                    <input type="color" id="slide-bg-color" value="#ffffff" title="Fundo do slide"/>
+                </div>
+                <span class="toolbar-pill-sep" aria-hidden="true"></span>
+                <span class="toolbar-chip-label">Marca</span>
+                <div class="toolbar-color toolbar-color-mac" title="Cor da marca">
+                    <input type="color" id="toolbar-brand-color" value="#C8102E" title="Cor da marca"/>
+                </div>
+            </div>
+
+            <div class="toolbar-divider-mac" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate" role="group" aria-label="Formatação do elemento" style="--pill-i:3">
+                <span class="toolbar-chip-label">Fundo</span>
+                <div class="toolbar-color toolbar-color-mac">
+                    <input type="color" id="bg-color" value="#ffffff" title="Cor de fundo do elemento"/>
+                </div>
+                <span class="toolbar-chip-label">Borda</span>
+                <div class="toolbar-color toolbar-color-mac">
+                    <input type="color" id="border-color" value="#000000" title="Cor da borda"/>
+                </div>
+                <span class="toolbar-chip-label">Opac.</span>
+                <input type="number" class="toolbar-input toolbar-input-mac" id="opacity-input" min="0" max="100" value="100" title="Opacidade %"/>
+            </div>
+
+            <div class="toolbar-divider-mac" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate" role="group" aria-label="Ordem e camadas" style="--pill-i:4">
+                <button class="toolbar-btn" id="btn-layers" type="button" title="Camadas — lista e ordem dos elementos"><i class="fas fa-layer-group" aria-hidden="true"></i></button>
+                <button class="toolbar-btn" id="btn-layer-down" type="button" title="Enviar uma camada para trás"><i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+                <button class="toolbar-btn toolbar-btn-danger-hover" id="btn-delete-el" type="button" title="Excluir elemento"><i class="fas fa-trash" aria-hidden="true"></i></button>
+            </div>
+
+            <div class="toolbar-divider-mac" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate toolbar-pill-present-wrap" style="--pill-i:5">
+                <button class="toolbar-btn toolbar-btn-present" id="btn-present" type="button" title="Modo apresentação">
+                    <i class="fas fa-play"></i><span class="toolbar-present-label">Apresentar</span>
+                </button>
+            </div>
+
+            <div class="toolbar-flex-spacer" aria-hidden="true"></div>
+
+            <div class="toolbar-pill toolbar-pill-animate toolbar-pill-system" role="group" aria-label="Personalização do editor" style="--pill-i:6">
+                <button class="toolbar-btn" id="btn-editor-theme" type="button" title="Tema claro / escuro"><i class="fas fa-sun"></i></button>
+                <button class="toolbar-btn" id="btn-prefs" type="button" title="Preferências (layout, miniaturas, logo…)"><i class="fas fa-cog"></i></button>
+                <button class="toolbar-btn drawer-toggle props-toggle" id="toggle-props" type="button" title="Painel de propriedades"><i class="fas fa-sliders-h"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h3>Slides</h3>
+            <button id="btn-new-slide" title="Novo Slide"><i class="fas fa-plus"></i></button>
+        </div>
+        <div id="slide-list"></div>
+    </div>
+
+    <!-- CANVAS -->
+    <div id="canvas-area">
+        <div id="empty-state">
+            <i class="fas fa-layer-group"></i>
+            <p>Nenhum slide encontrado.</p>
+            <button type="button" class="empty-state-btn" id="btn-empty-create">Criar primeiro slide</button>
+        </div>
+        <div id="canvas-wrapper">
+            <div id="slide-canvas"></div>
+        </div>
+    </div>
+
+    <!-- PROPERTIES -->
+    <div id="props-panel">
+        <div class="props-header">
+            <h3>Propriedades</h3>
+        </div>
+        <div id="props-content">
+            <div class="props-empty">
+                <i class="fas fa-mouse-pointer"></i>
+                Selecione um elemento para<br/>editar suas propriedades
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE CAMADAS (lado direito) -->
+    <div id="layers-panel" class="layers-panel" aria-label="Camadas do slide">
+        <div class="layers-header">
+            <h3>Camadas</h3>
+            <button type="button" class="layers-close" id="layers-close" title="Fechar"><i class="fas fa-times" aria-hidden="true"></i></button>
+        </div>
+        <p class="layers-hint">No topo = à frente. Clique para selecionar; arraste para reordenar.</p>
+        <div id="layers-list" class="layers-list"></div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div id="status-bar">
+        <div class="status-group">
+            <span id="status-slide">Slide 1 / 1</span>
+            <span id="status-dirty" class="status-dirty" style="display:none" title="Alterações não salvas">●</span>
+            <span id="status-info"></span>
+        </div>
+        <div class="status-group">
+            <div class="zoom-controls">
+                <button id="zoom-out" title="Menos zoom"><i class="fas fa-minus"></i></button>
+                <span id="zoom-level">100%</span>
+                <button id="zoom-in" title="Mais zoom"><i class="fas fa-plus"></i></button>
+                <button id="zoom-fit" title="Ajustar"><i class="fas fa-expand"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+
+<!-- Floating text toolbar -->
+<div id="text-toolbar">
+    <select id="tt-heading" title="Tipo de título">
+        <option value="h1">H1</option>
+        <option value="h2">H2</option>
+        <option value="h3">H3</option>
+        <option value="h4">H4</option>
+        <option value="h5">H5</option>
+        <option value="h6">H6</option>
+        <option value="p">Parágrafo</option>
+    </select>
+    <select id="tt-font">
+        <option value="'Montserrat', sans-serif">Montserrat</option>
+        <option value="'Open Sans', sans-serif">Open Sans</option>
+        <option value="'Inter', sans-serif">Inter</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Times New Roman', serif">Times</option>
+    </select>
+    <input type="number" id="tt-size" value="16" min="8" max="200" title="Tamanho"/>
+    <input type="number" id="tt-lineheight" value="1.2" min="0.5" max="4" step="0.1" title="Altura da linha" style="width:48px"/>
+    <input type="number" id="tt-letterspacing" value="0" step="0.5" title="Espaçamento letras" style="width:44px"/>
+    <button class="toolbar-btn" id="tt-bold" title="Negrito"><i class="fas fa-bold"></i></button>
+    <button class="toolbar-btn" id="tt-italic" title="Itálico"><i class="fas fa-italic"></i></button>
+    <button class="toolbar-btn" id="tt-underline" title="Sublinhado"><i class="fas fa-underline"></i></button>
+    <div class="toolbar-sep"></div>
+    <button class="toolbar-btn" id="tt-align-left" title="Esquerda"><i class="fas fa-align-left"></i></button>
+    <button class="toolbar-btn" id="tt-align-center" title="Centro"><i class="fas fa-align-center"></i></button>
+    <button class="toolbar-btn" id="tt-align-right" title="Direita"><i class="fas fa-align-right"></i></button>
+    <div class="toolbar-sep"></div>
+    <div class="toolbar-color">
+        <input type="color" id="tt-color" value="#000000" title="Cor do texto"/>
+    </div>
+    <select id="tt-transform">
+        <option value="none">Normal</option>
+        <option value="uppercase">MAIÚSCULA</option>
+        <option value="capitalize">Capitalizar</option>
+        <option value="lowercase">minúscula</option>
+    </select>
+</div>
+
+<!-- Presentation overlay -->
+<div id="presentation-overlay">
+    <div id="presentation-slide"></div>
+    <div id="presentation-progress"></div>
+    <div id="presentation-counter"></div>
+</div>
+
+<!-- New slide modal -->
+<div class="modal-overlay" id="new-slide-modal">
+    <div class="modal">
+        <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+        <h2>Novo Slide</h2>
+        <div class="template-grid" id="template-grid"></div>
+    </div>
+</div>
+
+<!-- Preferências do editor -->
+<div class="modal-overlay" id="prefs-modal">
+    <div class="modal prefs-modal">
+        <button class="modal-close" id="prefs-modal-close" type="button"><i class="fas fa-times"></i></button>
+        <h2>Preferências</h2>
+
+        <div class="prefs-section">
+            <h3>Aparência do editor</h3>
+            <div class="prefs-row">
+                <label for="pref-theme">Tema</label>
+                <select id="pref-theme" class="props-input">
+                    <option value="dark">Escuro</option>
+                    <option value="light">Claro</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="prefs-section">
+            <h3>Marca</h3>
+            <div class="prefs-row">
+                <label for="pref-brand">Cor primária</label>
+                <input type="color" id="pref-brand" value="#C8102E"/>
+            </div>
+            <p class="prefs-help">Afeta barras e destaques que usam a cor da marca nos slides e na pré-visualização.</p>
+        </div>
+
+        <div class="prefs-section">
+            <h3>Layout</h3>
+            <div class="prefs-row">
+                <label for="pref-sidebar">Lista de slides</label>
+                <input type="range" id="pref-sidebar" min="180" max="320" step="10"/>
+                <span id="pref-sidebar-val"></span>
+            </div>
+            <div class="prefs-row">
+                <label for="pref-props">Painel propriedades</label>
+                <input type="range" id="pref-props" min="220" max="400" step="10"/>
+                <span id="pref-props-val"></span>
+            </div>
+            <div class="prefs-row">
+                <label for="pref-thumb">Miniaturas</label>
+                <input type="range" id="pref-thumb" min="12" max="20" step="1"/>
+                <span id="pref-thumb-val"></span>
+            </div>
+        </div>
+
+        <div class="prefs-section">
+            <h3>Logo predefinido (opcional)</h3>
+            <div class="prefs-row">
+                <label for="pref-logo-url">URL</label>
+                <input type="url" id="pref-logo-url" class="props-input" placeholder="https://…" style="flex:1;min-width:180px"/>
+            </div>
+            <p class="prefs-help">Usado como sugestão ao inserir imagens; pode colar o endereço de uma imagem na rede.</p>
+        </div>
+
+        <div class="prefs-actions">
+            <button type="button" class="prefs-btn-secondary" id="pref-reset">Restaurar padrões</button>
+            <button type="button" class="empty-state-btn" id="pref-save-close">Guardar e fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Icon picker modal -->
+<div class="modal-overlay" id="icon-modal">
+    <div class="modal">
+        <button class="modal-close" id="icon-modal-close"><i class="fas fa-times"></i></button>
+        <h2>Selecionar Ícone</h2>
+        <input type="text" class="props-input" id="icon-search" placeholder="Buscar ícone..." style="width:100%;margin-bottom:10px"/>
+        <div class="icon-picker-grid" id="icon-grid"></div>
+    </div>
+</div>
+
+<!-- Context menu -->
+<div class="context-menu" id="context-menu">
+    <button class="context-menu-item" data-action="duplicate"><i class="fas fa-copy"></i>Duplicar slide</button>
+    <button class="context-menu-item" data-action="move-up"><i class="fas fa-arrow-up"></i>Mover acima</button>
+    <button class="context-menu-item" data-action="move-down"><i class="fas fa-arrow-down"></i>Mover abaixo</button>
+    <div class="context-menu-sep"></div>
+    <button class="context-menu-item danger" data-action="delete"><i class="fas fa-trash"></i>Excluir slide</button>
+</div>
+
+<!-- Toast notifications -->
+<div id="toast-container"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/preferences.js"></script>
+<script src="js/history.js"></script>
+<script src="js/slideManager.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/selection.js"></script>
+<script src="js/layersPanel.js"></script>
+<script src="js/textEditor.js"></script>
+<script src="js/toolbar.js"></script>
+<script src="js/properties.js"></script>
+<script src="js/slidePanel.js"></script>
+<script src="js/presentation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

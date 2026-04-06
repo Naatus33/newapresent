@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Asia Source - Rentabilidade da Consultoria</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1280px;
+            height: 720px;
+            overflow: hidden;
+            background-color: #FFFFFF;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #FFFFFF;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="bg-shape" data-object="true" data-object-type="shape" style="position: absolute; top: 0; left: 0; width: 1280px; height: 100px; background-color: #F8F9FA; border-bottom: 4px solid var(--brand-primary);"></div>
+<div class="logo-box" data-object="true" data-object-type="image" style="position: absolute; top: 20px; left: 50px; width: 180px; height: 60px;">
+<img alt="Asia Source Logo" src="https://www.genspark.ai/api/files/s/pJtXb0h9" style="width: 100%; height: 100%; object-fit: contain;"/>
+</div>
+<div class="title-box" data-object="true" data-object-type="textbox" style="position: absolute; top: 25px; left: 300px; width: 930px; height: 50px; display: flex; align-items: center; justify-content: flex-end;">
+<h2 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 32px; color: #333333; text-transform: uppercase;">RENTABILIDADE DA CONSULTORIA</h2>
+</div>
+<!-- Main Content Wrapper -->
+<div class="main-content-bg" data-object="true" data-object-type="shape" style="position: absolute; top: 150px; left: 60px; width: 1160px; height: 480px; background-color: #FFFFFF;"></div>
+<!-- Ticket Médio Card (Left) -->
+<div class="ticket-card-bg" data-object="true" data-object-type="shape" style="position: absolute; top: 160px; left: 60px; width: 380px; height: 460px; background-color: #F8F9FA; border-radius: 16px; border: 1px solid #EEEEEE; box-shadow: 0 4px 12px rgba(0,0,0,0.05);"></div>
+<div class="ticket-icon" data-object="true" data-object-type="icon" style="position: absolute; top: 200px; left: 190px; width: 120px; height: 120px; display: flex; justify-content: center; align-items: center; background-color: var(--brand-primary-a10); border-radius: 50%;">
+<i class="fas fa-money-bill-wave" style="font-size: 60px; color: var(--brand-primary);"></i>
+</div>
+<div class="ticket-title" data-object="true" data-object-type="textbox" style="position: absolute; top: 340px; left: 80px; width: 340px; height: 40px; text-align: center;">
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 20px; color: #555555; text-transform: uppercase;">TICKET MÉDIO</p>
+</div>
+<div class="ticket-value" data-object="true" data-object-type="textbox" style="position: absolute; top: 390px; left: 80px; width: 340px; height: 80px; text-align: center;">
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 54px; color: var(--brand-primary);">R$ 9.360</p>
+</div>
+<div class="ticket-desc" data-object="true" data-object-type="textbox" style="position: absolute; top: 480px; left: 100px; width: 300px; height: 60px; text-align: center;">
+<p style="margin: 0; font-family: 'Open Sans', sans-serif; font-size: 16px; color: #777777;">Valor base por projeto de consultoria de importação.</p>
+</div>
+<!-- Profit Split Section (Right) -->
+<div class="split-title" data-object="true" data-object-type="textbox" style="position: absolute; top: 160px; left: 480px; width: 720px; height: 50px; padding-left: 12px; box-sizing: border-box;">
+<h3 style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #333333; border-left: 5px solid var(--brand-primary); padding-left: 15px;">DIVISÃO DE LUCROS</h3>
+</div>
+<!-- Franqueado Box -->
+<div class="franchisee-box-bg" data-object="true" data-object-type="shape" style="position: absolute; top: 230px; left: 480px; width: 740px; height: 160px; background-color: #FFFFFF; border-radius: 12px; border: 2px solid var(--brand-primary); box-shadow: 0 4px 10px var(--brand-primary-a10);"></div>
+<div class="franchisee-percent-bg" data-object="true" data-object-type="shape" style="position: absolute; top: 230px; left: 480px; width: 140px; height: 160px; background-color: var(--brand-primary); border-radius: 10px 0 0 10px;"></div>
+<div class="franchisee-percent" data-object="true" data-object-type="textbox" style="position: absolute; top: 230px; left: 480px; width: 140px; height: 160px; display: flex; align-items: center; justify-content: center;">
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 48px; color: #FFFFFF;">60%</p>
+</div>
+<div class="franchisee-details" data-object="true" data-object-type="textbox" style="position: absolute; top: 250px; left: 650px; width: 400px; height: 120px; display: flex; flex-direction: column; justify-content: center;">
+<p style="margin: 0 0 5px 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 24px; color: #333333; text-transform: uppercase;">PARA O FRANQUEADO</p>
+<p style="margin: 0; font-family: 'Open Sans', sans-serif; font-size: 16px; color: #555555;">Maior parte da rentabilidade fica com você.</p>
+</div>
+<div class="franchisee-value" data-object="true" data-object-type="textbox" style="position: absolute; top: 230px; left: 1000px; width: 200px; height: 160px; display: flex; align-items: center; justify-content: flex-end; padding-right: 30px;">
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 32px; color: var(--brand-primary);">R$ 5.616</p>
+</div>
+<!-- Asia Source Box -->
+<div class="asiasource-box-bg" data-object="true" data-object-type="shape" style="position: absolute; top: 430px; left: 480px; width: 740px; height: 140px; background-color: #F5F5F5; border-radius: 12px; border: 1px solid #E0E0E0;"></div>
+<div class="asiasource-percent-bg" data-object="true" data-object-type="shape" style="position: absolute; top: 430px; left: 480px; width: 140px; height: 140px; background-color: #555555; border-radius: 10px 0 0 10px;"></div>
+<div class="asiasource-percent" data-object="true" data-object-type="textbox" style="position: absolute; top: 430px; left: 480px; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center;">
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 40px; color: #FFFFFF;">40%</p>
+</div>
+<div class="asiasource-details" data-object="true" data-object-type="textbox" style="position: absolute; top: 440px; left: 650px; width: 400px; height: 120px; display: flex; flex-direction: column; justify-content: center;">
+<p style="margin: 0 0 5px 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; color: #333333; text-transform: uppercase;">PARA ASIA SOURCE</p>
+<p style="margin: 0; font-family: 'Open Sans', sans-serif; font-size: 16px; color: #555555;">Suporte operacional e técnico.</p>
+</div>
+<div class="asiasource-value" data-object="true" data-object-type="textbox" style="position: absolute; top: 430px; left: 1000px; width: 200px; height: 140px; display: flex; align-items: center; justify-content: flex-end; padding-right: 30px;">
+<p style="margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 28px; color: #555555;">R$ 3.744</p>
+</div>
+<!-- Footer -->
+<div class="footer-bg" data-object="true" data-object-type="shape" style="position: absolute; bottom: 0; left: 0; width: 1280px; height: 12px; background-color: #000000;"></div>
+<div class="page-number" data-object="true" data-object-type="textbox" style="position: absolute; top: 680px; left: 1228px; width: 34px; height: 20px; text-align: right; line-height: 1;">
+<p style="margin: 0; font-family: 'Open Sans', sans-serif; font-size: 12px; color: #999999; line-height: 1;">10</p>
+</div>
+</div>
+</body>
+</html>
